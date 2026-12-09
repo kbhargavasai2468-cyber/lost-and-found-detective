@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -25,6 +26,8 @@ from app.models import (
     VerificationQuestionItem,
     VerificationStatus,
 )
+
+DB_PATH = Path("/tmp/detective.db") if os.getenv("VERCEL") else Path("detective.db")
 
 
 def utc_now_iso() -> str:
@@ -58,7 +61,7 @@ class InternalVerificationSession:
 class Database:
     """Thread-safe SQLite repository with strict public/private field separation."""
 
-    def __init__(self, db_path: str | Path = "detective.db") -> None:
+    def __init__(self, db_path: str | Path = DB_PATH) -> None:
         self.db_path = str(db_path)
         if self.db_path != ":memory:":
             Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)

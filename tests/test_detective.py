@@ -552,3 +552,33 @@ def test_frontend_serving_and_404_routes(test_context) -> None:
     assert client.post("/api/matches/9999/verify/questions").status_code == 404
     assert client.post("/api/notifications/9999/read").status_code == 404
 
+
+def test_vercel_config_and_db_path(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verify vercel.json routing and Vercel /tmp DB_PATH resolution."""
+    import importlib.util
+    import sys
+
+    vercel_cfg = json.loads((Path(__file__).resolve().parent.parent / "vercel.json").read_text(encoding="utf-8"))
+    assert vercel_cfg["version"] == 2
+    assert any(
+        b.get("src") == "app/main.py" and b.get("use") == "@vercel/python"
+        for b in vercel_cfg.get("builds", [])
+    )
+    assert any(
+        r.get("src") == "/(.*)" and r.get("dest") == "app/main.py"
+        for r in vercel_cfg.get("routes", [])
+    )
+
+    monkeypatch.setenv("VERCEL", "1")
+    db_file = Path(__file__).resolve().parent.parent / "app" / "database.py"
+    spec = importlib.util.spec_from_file_location("_test_vercel_database", db_file)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["_test_vercel_database"] = mod
+    try:
+        spec.loader.exec_module(mod)
+        assert mod.DB_PATH == Path("/tmp/detective.db")
+    finally:
+        sys.modules.pop("_test_vercel_database", None)
+
+

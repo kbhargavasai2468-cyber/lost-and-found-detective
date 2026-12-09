@@ -23,7 +23,7 @@ from app.agents import (
     get_configured_api_key,
     get_configured_model_name,
 )
-from app.database import Database, InternalItemRecord
+from app.database import DB_PATH, Database, InternalItemRecord
 from app.models import (
     CreateItemResponse,
     HealthResponse,
@@ -57,7 +57,7 @@ ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 @lru_cache(maxsize=1)
 def get_database() -> Database:
     """Provide singleton SQLite Database instance configured from environment."""
-    db_path = os.getenv("DATABASE_PATH", "detective.db").strip() or "detective.db"
+    db_path = os.getenv("DATABASE_PATH", "").strip() or DB_PATH
     return Database(db_path=db_path)
 
 
