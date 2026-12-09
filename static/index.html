@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Lost &amp; Found Detective</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-950 antialiased">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-amber-300 focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950 focus:ring-2 focus:ring-slate-950"
+  >
+    Skip to main content
+  </a>
+
+  <header class="bg-slate-950 text-white border-b-4 border-amber-400">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-300">
+            3-Agent Gemini Detective Pipeline
+          </p>
+          <h1 class="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            The Lost &amp; Found Detective
+          </h1>
+          <p class="mt-1 text-sm text-slate-200">
+            Multimodal intake analysis, autonomous lost-found correlation, and private-detail ownership verification.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <span
+            id="gemini-status-badge"
+            class="inline-flex items-center rounded-full border border-slate-600 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-100"
+          >
+            Checking AI status...
+          </span>
+          <span
+            id="unread-alerts-pill"
+            class="inline-flex items-center rounded-full bg-amber-300 px-3 py-1.5 text-xs font-extrabold text-slate-950"
+          >
+            0 Recovery Alerts
+          </span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections" class="mt-5 flex flex-wrap gap-2 border-t border-slate-800 pt-4">
+        <a
+          href="#report-section"
+          class="rounded-md bg-slate-800 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+        >
+          1. Report Item
+        </a>
+        <a
+          href="#matches-section"
+          class="rounded-md bg-slate-800 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+        >
+          2. Detective Matches
+        </a>
+        <a
+          href="#notifications-section"
+          class="rounded-md bg-slate-800 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+        >
+          3. Recovery Notifications
+        </a>
+        <a
+          href="#evidence-section"
+          class="rounded-md bg-slate-800 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+        >
+          4. Public Evidence Board
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8 focus:outline-none">
+    <!-- Accessible live announcement regions -->
+    <div aria-label="Status notifications" class="space-y-3">
+      <div
+        id="status-banner"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        class="hidden rounded-lg border-2 border-emerald-800 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950"
+      ></div>
+      <div
+        id="error-banner"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+        class="hidden rounded-lg border-2 border-rose-800 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-950"
+      ></div>
+    </div>
+
+    <!-- Section 1: Intake & Vision Reporting -->
+    <section
+      id="report-section"
+      aria-labelledby="report-heading"
+      class="rounded-xl border-2 border-slate-300 bg-white p-6 shadow-sm"
+    >
+      <div class="mb-5 border-b border-slate-200 pb-4">
+        <h2 id="report-heading" class="text-xl font-bold text-slate-950">
+          Report a Lost or Found Item
+        </h2>
+        <p class="mt-1 text-sm text-slate-700">
+          Agent A analyzes your description and optional photo, then Agent B automatically searches opposite reports for matches.
+        </p>
+      </div>
+
+      <form id="report-form" class="space-y-5" novalidate>
+        <fieldset class="space-y-2">
+          <legend class="text-sm font-bold text-slate-950">Report Type *</legend>
+          <div class="flex flex-wrap gap-4">
+            <label
+              for="type-lost"
+              class="inline-flex cursor-pointer items-center gap-2 rounded-lg border-2 border-slate-400 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-950 has-[:checked]:border-rose-800 has-[:checked]:bg-rose-50 focus-within:ring-2 focus-within:ring-slate-950"
+            >
+              <input
+                id="type-lost"
+                type="radio"
+                name="report_type"
+                value="lost"
+                checked
+                class="h-4 w-4 accent-rose-800"
+              />
+              <span>Lost Item</span>
+            </label>
+            <label
+              for="type-found"
+              class="inline-flex cursor-pointer items-center gap-2 rounded-lg border-2 border-slate-400 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-950 has-[:checked]:border-emerald-800 has-[:checked]:bg-emerald-50 focus-within:ring-2 focus-within:ring-slate-950"
+            >
+              <input
+                id="type-found"
+                type="radio"
+                name="report_type"
+                value="found"
+                class="h-4 w-4 accent-emerald-800"
+              />
+              <span>Found Item</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="grid gap-5 md:grid-cols-2">
+          <div>
+            <label for="item-title" class="block text-sm font-bold text-slate-950">
+              Item Title *
+            </label>
+            <input
+              id="item-title"
+              name="title"
+              type="text"
+              required
+              minlength="3"
+              maxlength="120"
+              placeholder="e.g., Navy Canvas Backpack with Brass Buckle"
+              class="mt-1.5 w-full rounded-lg border-2 border-slate-500 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-600 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="item-location" class="block text-sm font-bold text-slate-950">
+              Location Lost or Found *
+            </label>
+            <input
+              id="item-location"
+              name="location"
+              type="text"
+              required
+              minlength="2"
+              maxlength="200"
+              placeholder="e.g., Central Library, 2nd Floor Reading Room"
+              class="mt-1.5 w-full rounded-lg border-2 border-slate-500 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-600 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="item-event-time" class="block text-sm font-bold text-slate-950">
+              Date &amp; Time *
+            </label>
+            <input
+              id="item-event-time"
+              name="event_time"
+              type="datetime-local"
+              required
+              class="mt-1.5 w-full rounded-lg border-2 border-slate-500 bg-white px-3 py-2 text-sm text-slate-950 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="item-reporter-name" class="block text-sm font-bold text-slate-950">
+              Your Display Name *
+            </label>
+            <input
+              id="item-reporter-name"
+              name="reporter_name"
+              type="text"
+              required
+              minlength="2"
+              maxlength="80"
+              placeholder="e.g., Alex Morgan"
+              class="mt-1.5 w-full rounded-lg border-2 border-slate-500 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-600 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="item-description" class="block text-sm font-bold text-slate-950">
+            Public Description *
+          </label>
+          <textarea
+            id="item-description"
+            name="description"
+            rows="3"
+            required
+            minlength="10"
+            maxlength="2000"
+            placeholder="Describe color, size, brand, visible wear, and context (do not include secret proof details here)."
+            class="mt-1.5 w-full rounded-lg border-2 border-slate-500 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-600 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          ></textarea>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2">
+          <div>
+            <label for="item-private-details" class="block text-sm font-bold text-slate-950">
+              Private Verification Details (Kept Secret)
+            </label>
+            <p id="private-details-help" class="mt-0.5 text-xs font-medium text-slate-700">
+              Never returned in public API responses. Used solely by Agent C to verify true ownership.
+            </p>
+            <textarea
+              id="item-private-details"
+              name="private_details"
+              rows="3"
+              maxlength="1000"
+              aria-describedby="private-details-help"
+              placeholder="e.g., Red guitar pick in inner front pocket, initials 'A.M.' on inside tag, lock screen photo of a golden retriever."
+              class="mt-1.5 w-full rounded-lg border-2 border-slate-500 bg-amber-50/40 px-3 py-2 text-sm text-slate-950 placeholder:text-slate-600 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            ></textarea>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="item-contact-info" class="block text-sm font-bold text-slate-950">
+                Private Contact Info (Optional)
+              </label>
+              <input
+                id="item-contact-info"
+                name="contact_info"
+                type="text"
+                maxlength="120"
+                placeholder="e.g., alex@example.edu (kept private)"
+                class="mt-1.5 w-full rounded-lg border-2 border-slate-500 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-600 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              />
+            </div>
+
+            <div>
+              <label for="item-image" class="block text-sm font-bold text-slate-950">
+                Evidence Photo (JPEG, PNG, or WEBP under 4 MB)
+              </label>
+              <input
+                id="item-image"
+                name="image"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                aria-describedby="image-help"
+                class="mt-1.5 block w-full rounded-lg border-2 border-slate-500 bg-white p-1.5 text-sm text-slate-950 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-slate-800 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              />
+              <p id="image-help" class="mt-1 text-xs font-medium text-slate-700">
+                Strict validation: JPEG, PNG, or WEBP only, strictly under 4 MB.
+              </p>
+              <div id="image-preview-box" class="mt-2 hidden items-center gap-3">
+                <img
+                  id="image-preview-img"
+                  src=""
+                  alt="Selected evidence preview"
+                  class="h-16 w-16 rounded-md border border-slate-400 object-cover"
+                />
+                <button
+                  id="clear-image-btn"
+                  type="button"
+                  class="rounded-md border-2 border-slate-700 bg-white px-2.5 py-1 text-xs font-bold text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  Remove Photo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-4">
+          <p class="text-xs font-medium text-slate-700">
+            Fields marked with * are validated via Pydantic before reaching Gemini.
+          </p>
+          <button
+            id="submit-report-btn"
+            type="submit"
+            class="rounded-lg bg-slate-950 px-5 py-2.5 text-sm font-bold text-white shadow hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+          >
+            Submit to Detective Pipeline
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Section 2: Detective Matches -->
+    <section
+      id="matches-section"
+      aria-labelledby="matches-heading"
+      class="rounded-xl border-2 border-slate-300 bg-white p-6 shadow-sm"
+    >
+      <div class="mb-5 flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="matches-heading" class="text-xl font-bold text-slate-950">
+            Detective Case Matches (Agent B)
+          </h2>
+          <p class="mt-1 text-sm text-slate-700">
+            Cross-report correlations across images, descriptions, locations, and timestamps.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="match-status-filter" class="text-xs font-bold uppercase text-slate-900">
+            Match Status
+          </label>
+          <select
+            id="match-status-filter"
+            class="rounded-lg border-2 border-slate-500 bg-white px-3 py-1.5 text-sm font-semibold text-slate-950 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="">All Matches</option>
+            <option value="pending">Pending Verification</option>
+            <option value="verifying">Verifying</option>
+            <option value="verified">Verified &amp; Recovered</option>
+          </select>
+
+          <button
+            id="rescan-btn"
+            type="button"
+            class="rounded-lg border-2 border-slate-950 bg-amber-300 px-3.5 py-1.5 text-sm font-bold text-slate-950 hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
+          >
+            Re-Run Detective Scan
+          </button>
+        </div>
+      </div>
+
+      <div id="matches-list" class="space-y-4"></div>
+    </section>
+
+    <!-- Section 3: Recovery Notifications -->
+    <section
+      id="notifications-section"
+      aria-labelledby="notifications-heading"
+      class="rounded-xl border-2 border-slate-300 bg-white p-6 shadow-sm"
+    >
+      <div class="mb-5 border-b border-slate-200 pb-4">
+        <h2 id="notifications-heading" class="text-xl font-bold text-slate-950">
+          Recovery Notifications (Agent C)
+        </h2>
+        <p class="mt-1 text-sm text-slate-700">
+          Issued automatically when a claimant verifies ownership against private secret details.
+        </p>
+      </div>
+
+      <div id="notifications-list" class="space-y-3"></div>
+    </section>
+
+    <!-- Section 4: Public Evidence Board -->
+    <section
+      id="evidence-section"
+      aria-labelledby="evidence-heading"
+      class="rounded-xl border-2 border-slate-300 bg-white p-6 shadow-sm"
+    >
+      <div class="mb-5 flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="evidence-heading" class="text-xl font-bold text-slate-950">
+            Public Evidence Board (Agent A Intake)
+          </h2>
+          <p class="mt-1 text-sm text-slate-700">
+            Standardized public listings. Private verification secrets are strictly excluded.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="items-type-filter" class="text-xs font-bold uppercase text-slate-900">
+            Report Type
+          </label>
+          <select
+            id="items-type-filter"
+            class="rounded-lg border-2 border-slate-500 bg-white px-3 py-1.5 text-sm font-semibold text-slate-950 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          >
+            <option value="">All Reports</option>
+            <option value="lost">Lost Items</option>
+            <option value="found">Found Items</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="items-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <footer class="border-t-2 border-slate-300 bg-white py-5 text-center text-xs font-medium text-slate-700">
+    <p>
+      The Lost &amp; Found Detective &middot; Powered by FastAPI, SQLite, and Google Gemini 3.5 Flash-Lite Structured Outputs.
+    </p>
+  </footer>
+
+  <!-- Accessible Ownership Verification Modal -->
+  <dialog
+    id="verify-dialog"
+    aria-labelledby="verify-dialog-title"
+    class="w-full max-w-xl rounded-xl border-2 border-slate-950 bg-white p-0 text-slate-950 shadow-2xl backdrop:bg-slate-950/75"
+  >
+    <div class="border-b border-slate-200 bg-slate-950 px-6 py-4 text-white flex items-center justify-between">
+      <h2 id="verify-dialog-title" class="text-lg font-bold">
+        Ownership Verification Challenge (Agent C)
+      </h2>
+      <button
+        id="close-verify-dialog-btn"
+        type="button"
+        aria-label="Close ownership verification dialog"
+        class="rounded-md bg-slate-800 px-2.5 py-1 text-sm font-bold text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+      >
+        Close
+      </button>
+    </div>
+
+    <div class="space-y-4 p-6">
+      <p id="verify-instructions" class="text-sm font-medium text-slate-800"></p>
+
+      <div
+        id="verify-feedback"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        class="hidden rounded-lg border-2 px-4 py-3 text-sm font-semibold"
+      ></div>
+
+      <form id="verify-form" class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="claimant-name" class="block text-sm font-bold text-slate-950">
+              Your Full Name *
+            </label>
+            <input
+              id="claimant-name"
+              name="claimant_name"
+              type="text"
+              required
+              minlength="2"
+              maxlength="80"
+              class="mt-1 w-full rounded-lg border-2 border-slate-500 bg-white px-3 py-2 text-sm text-slate-950 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+          <div>
+            <label for="claimant-contact" class="block text-sm font-bold text-slate-950">
+              Recovery Contact (Email or Phone) *
+            </label>
+            <input
+              id="claimant-contact"
+              name="claimant_contact"
+              type="text"
+              required
+              minlength="3"
+              maxlength="120"
+              class="mt-1 w-full rounded-lg border-2 border-slate-500 bg-white px-3 py-2 text-sm text-slate-950 focus:border-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+        </div>
+
+        <div id="verify-questions-container" class="space-y-4"></div>
+
+        <div class="flex justify-end gap-3 border-t border-slate-200 pt-4">
+          <button
+            id="cancel-verify-btn"
+            type="button"
+            class="rounded-lg border-2 border-slate-500 bg-white px-4 py-2 text-sm font-bold text-slate-950 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            Cancel
+          </button>
+          <button
+            id="submit-verify-btn"
+            type="submit"
+            class="rounded-lg bg-slate-950 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
+          >
+            Verify My Ownership
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
